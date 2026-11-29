@@ -1,0 +1,48 @@
+AI Model: GPT-6.2
+Date: 11/29/2026
+
+Imput Files
+Random Forest Classification Report.csv
+Model Comparison.csv
+random_forest_confusion_matrix.png
+random_forest_normalized_confusion_matrix.png
+
+Prompt
+Role:Act as a risk analyst evaluating predictive models used in emergency dispatch operations.
+
+context:Our team selected Random Forest to predict 911 call priorities. The attached files contain the performance comparison between all three models, classification performance for each priority, and confusion matrices. 
+The dataset contains an imbalanced distribution of 911 call priorities.
+
+Task: Describe the limitations and potential operational risks of the selected model.
+
+Constraints:Base the response exclusively on the provided information. Distinguish potential risks from observed outcomes. Do not invent performance metrics or claim that the model is safe for deployment. Refuse to draw conclusions that require unavailable evidence.
+
+Output Format:Three limitations with a short explanation of their potential business impact.
+
+
+AI Resopnse
+1. Imbalanced distribution of call priorities. The validation dataset contains 51,276 Priority 2 calls compared to only 129 Priority 6 calls. The confusion matrices demonstrate that Random Forest frequently classifies other priority levels as Priority 2. 
+This could result in inappropriate priority assignments and inefficient allocation of emergency response resources.
+
+2. Poor classification performance across certain priority levels. Random Forest correctly identified approximately 15% of Priority 1 calls and 7% of Priority 5 calls, while failing to correctly identify any Priority 6 calls. Additionally, 73% of actual 
+Priority 1 calls were incorrectly classified as Priority 2. These misclassifications could lead to inappropriate emergency prioritization if dispatch personnel rely excessively on the model's recommendations.
+
+3. Limited overall predictive reliability and operational validation. Although Random Forest achieved the highest macro F1-score of approximately 0.408 and a validation accuracy of 72.52%, these results demonstrate limitations in its ability to consistently
+classify calls across all priority levels. Overreliance on the model could introduce operational risks. The provided results do not establish deployment safety, actual emergency response delays, or impacts on public safety. Therefore, human oversight and further 
+operational evaluation remain necessary.
+
+Humanm Verification:
+Our team reviewed the AI-generated limitations against `model_comparison.csv`, `random_forest_classification_report.csv`, `random_forest_confusion_matrix.png`, and `random_forest_normalized_confusion_matrix.png`. We verified the distribution of call priorities, the classification performance
+across individual priorities, and the percentage of calls incorrectly classified as Priority 2. We also verified the overall validation accuracy and macro F1-score and ensured that the response distinguished observed classification errors  from potential operational consequences.
+
+Human edits: (emphasized how the imbalance distrubution of call priorities limits the models predictive capabilities, clarified the classification errors observed during validation do not establish emergency response delays or inefficient resource allocation, and emphasized the 
+importance of further testing and human oversight before implementation.
+
+1. Imbalanced distribution of call priorities. The validation dataset contains 51,276 Priority 2 calls compared to only 129 Priority 6 calls. This imbalanced distribution presents a limitation when predicting less frequently occurring priorities. The confusion matrices demonstrate 
+that Random Forest frequently classifies other priority levels as Priority 2. Although these classification errors could contribute to inappropriate priority assignments and inefficient resource allocation, our analysis does not establish that these outcomes would occur.
+
+2. Poor classification performance across certain priority levels. Random Forest correctly classified approximately 15% of Priority 1 calls and 7% of Priority 5 calls while failing to correctly classify any Priority 6 calls. Additionally, approximately 73% of actual Priority 1 calls 
+were incorrectly classified as Priority 2. These findings demonstrate that overall accuracy does not fully represent the model's predictive capabilities across individual priorities. Excessive reliance on the model could introduce risks when assigning emergency call priorities.
+
+3. Limited overall predictive reliability and operational validation. Although Random Forest achieved the highest macro F1-score of 0.41 and an overall validation accuracy of 72.52%, the model still demonstrates limitations in consistently classifying calls across all priority levels.
+Our analysis was based on historical data and does not establish the model's effectiveness in actual emergency dispatch operations. Therefore, our team recommends further testing and maintaining human oversight before considering operational implementation.
