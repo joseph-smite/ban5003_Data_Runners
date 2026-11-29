@@ -19,7 +19,7 @@ README.md – project documentation
 This project uses:
 
 np.random.seed(42)
-python 3.14.2
+python 3.14.6
 
 Section 2: Install - Exact Commands to create a venv and install dependencies
 Installation
@@ -45,7 +45,7 @@ pip install -r requirements.txt
 Verify Installation
 python --version
 Expected output:
-Python 3.14.2
+Python 3.14.6
  
 Launch Jupyter
 jupyter lab
